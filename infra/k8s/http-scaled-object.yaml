@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: graceful-jepsen-75884f7673-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-2-backstractelb-30a0fc-coll-051c7e940b06453494346df79fb29eb9/ # e.g. /infallible-naveen-... graceful-jepsen-75884f7673/
+  scaleTargetRef:
+    name: graceful-jepsen-75884f7673-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: graceful-jepsen-75884f7673-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: graceful-jepsen-75884f7673-srv
+  namespace: apps-dev
+spec:
+  selector:
+    app: graceful-jepsen-75884f7673
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
